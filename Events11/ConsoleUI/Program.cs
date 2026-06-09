@@ -1,4 +1,4 @@
-﻿namespace Events11
+﻿namespace Events11.ConsoleUI
 {
     internal class Program
     {
