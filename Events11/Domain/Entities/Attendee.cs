@@ -14,9 +14,9 @@
         {
         }
 
-        public Attendee(string name, string email)
+        public Attendee(string firstName, string lastName, string email)
         {
-            if (string.IsNullOrWhiteSpace(name))
+            if (string.IsNullOrWhiteSpace(firstName))
                 throw new ArgumentException("Моля, въведете име на участника.");
 
             if (string.IsNullOrWhiteSpace(email))
@@ -25,18 +25,34 @@
             if (!email.Contains("@"))
                 throw new ArgumentException("Моля, въведете валиден имейл адрес.");
 
-            Name = name;
+            FirstName = firstName;
+            LastName = lastName;
             Email = email;
         }
 
-        public void ChangeName(string name)
+        public void ChangeName(string firstName, string lastName)
         {
-            //TODO
+            if (string.IsNullOrWhiteSpace(firstName))
+                throw new ArgumentException("Моля, въведете име на участника.");
+
+            FirstName = firstName.Trim();
+            LastName = lastName?.Trim() ?? string.Empty;
         }
 
         public void ChangeEmail(string email)
         {
-            //TODO
+            if (string.IsNullOrWhiteSpace(email))
+                throw new ArgumentException("Моля, въведете имейл адрес на участника.");
+
+            email = email.Trim();
+
+            if (!email.Contains("@"))
+                throw new ArgumentException("Моля, въведете валиден имейл адрес.");
+
+            if (email.Length > 100)
+                throw new ArgumentException("Имейл адресът не може да съдържа повече от 100 символа.");
+
+            Email = email;
         }
     }
 }

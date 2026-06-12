@@ -78,8 +78,13 @@
         // Помислете какви валидицаии са нужни.
         public void EditName(string name)
         {
-            // TODO
             // Капацитетът на събитието не може да бъде по-голям от капацитета на локацията.
+
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Моля, въведете име на събитието.");
+
+            if (name.Trim().Length > 120)
+                throw new ArgumentException("Името на събитието не може да съдържа повече от 120 символа.");
 
             Name = name.Trim();
 
@@ -87,39 +92,62 @@
 
         public void Reschedule(DateTime newDate)
         {
-            //TODO
+            if (newDate == default(DateTime))
+                throw new ArgumentException("Моля, въведете дата на събитието.");
+
+            if (newDate.Date < DateTime.Today)
+                throw new ArgumentException("Датата на събитието не може да бъде в миналото.");
+
+            Date = newDate.Date;
         }
-        public void ChangeLocation(string newLocationName)
+        public void ChangeLocation(string newLocationName, string locationName)
         {
-            //TODO
+            if (string.IsNullOrWhiteSpace(newLocationName))
+                throw new ArgumentException("Моля, въведете валидна локация.");
+
+            locationName = newLocationName;
         }
         public void ChangeCapacity(int newCapacity, int soldTickets)
         {
+            if (newCapacity <= 0)
+                throw new ArgumentException(
+                    "Капацитетът на събитието трябва да бъде по-голям от 0.");
+
             if (newCapacity < soldTickets)
             {
                 throw new InvalidOperationException(
                     "Капацитетът не може да бъде по-малък от броя на продадените билети.");
             }
 
-            if (newCapacity > Location.Capacity)
+            if (Location != null && newCapacity > Location.Capacity)
             {
                 throw new InvalidOperationException(
                     "Капацитетът на събитието не може да бъде по-голям от капацитета на локацията.");
             }
-            //TODO
+
+            Capacity = newCapacity;
         }
         public void ChangeType(string newEventType)
         {
-            //TODO
+            if (string.IsNullOrWhiteSpace(newEventType))
+                throw new ArgumentException("Моля, въведете тип на събитието.");
+
+            if (newEventType.Trim().Length > 80)
+                throw new ArgumentException(
+                    "Типът на събитието не може да съдържа повече от 80 символа.");
+
+            EventType = newEventType.Trim();
         }
         public int GetAvailableCapacity(int soldTickets)
         {
-            //TODO
+           if (soldTickets < 0)
+           throw new ArgumentException(
+           "Броят на продадените билети не може да бъде отрицателен.");
+
             return Capacity - soldTickets;
         }
         public bool HasAvailableCapacity(int soldTickets)
         {
-            // TODO
             return GetAvailableCapacity(soldTickets) > 0;
         }
     }
